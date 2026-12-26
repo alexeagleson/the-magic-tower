@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1420" />
+    <title>The Magic Tower</title>
+    <link rel="icon" href="data:," />
+    
+    
+    <link rel="stylesheet" href="./style-f3e345322cfbd643.css" integrity="sha384-q/ROaa47ZzQBQ4at74mN5vcQtVTK+weNpCtJ06WLN2+0p6pAdYZvB2VFFeqjvhzx"/>
+    
+<script type="module">
+import init, * as bindings from './web-8a469b06df70fbb0.js';
+
+window.wasmBindings = bindings;
+
+let wasm;
+try {
+
+    wasm = await init({ module_or_path: './web-3150dbd58c22454d_bg.wasm' });
+} catch (error) {
+    dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
+    throw error;
+}
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  <link rel="modulepreload" href="./web-8a469b06df70fbb0.js" crossorigin="anonymous" integrity="sha384-oPe0kYVnQUIvih6E0lSe4mETRzSBywpbPfoxaT2hZoKuexugHPo4y8fRqnky9erW"><link rel="preload" href="./web-3150dbd58c22454d_bg.wasm" crossorigin="anonymous" integrity="sha384-A/i93psehculQL7u3148O2r6cUvRt+J4EjGLkcvFnLMW1peZAEzbqCvAH6qZPYE7" as="fetch" type="application/wasm"></head>
+  <body></body>
+</html>

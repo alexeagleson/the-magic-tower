@@ -1,0 +1,820 @@
+/* Phone first. Wide screens get the same column, centered. */
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("PressStart2P.ttf");
+  font-display: block;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #0d1420;
+  --surface: #172133;
+  --line: #2a3850;
+  --text: #e6edf7;
+  --muted: #93a3bb;
+  --hero: #4fe0a0;
+  --enemy: #ff7a70;
+  /* One art pixel. Sprites, borders and bevels all use it. */
+  --px: 3px;
+  --ink: #181020;
+  --gold: #f8d048;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 12px/1.4 "Press Start 2P", monospace;
+  font-variant-ligatures: none;
+  /* Stop rapid tapping from selecting text or zooming. */
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--px);
+}
+
+.gold {
+  --px: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold);
+}
+
+/* Plain on purpose: a testing tool, not part of the game. */
+.debug {
+  margin: 0;
+  padding: 0;
+  border: 1px dashed var(--muted);
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.debug label {
+  cursor: pointer;
+}
+
+.speeds {
+  display: flex;
+}
+
+.speeds label {
+  flex: 1;
+  position: relative;
+  text-align: center;
+}
+
+/* The label is the button. The input stays for keyboards and screen readers. */
+.speeds input {
+  position: absolute;
+  opacity: 0;
+}
+
+.speeds span {
+  display: block;
+  padding: 7px 8px;
+}
+
+.speeds input:checked + span {
+  background: var(--muted);
+  color: var(--background);
+}
+
+.speeds input:focus-visible + span {
+  outline: 2px solid var(--text);
+}
+
+.slow-at-boss {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+}
+
+.slow-at-boss input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+
+.debug-buttons {
+  display: flex;
+  gap: 4px;
+  padding: 0 4px 4px;
+}
+
+.debug-buttons button {
+  flex: 1;
+  padding: 6px 2px;
+  border: 1px solid var(--muted);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Covers the screen until dismissed. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  padding: 16px;
+  background: #08060cc0;
+}
+
+.overlay .window {
+  display: grid;
+  gap: 14px;
+  max-width: 360px;
+}
+
+/* Blue 16-bit menu window. */
+.window {
+  padding: 12px 14px;
+  margin: 0 var(--px);
+  background: linear-gradient(#283878 0 25%, #203068 25% 60%, #182858 60%);
+  box-shadow:
+    inset 0 0 0 var(--px) #c8d0e8,
+    inset 0 0 0 calc(2 * var(--px)) #5868a0,
+    0 calc(-1 * var(--px)) 0 var(--ink),
+    0 var(--px) 0 var(--ink),
+    calc(-1 * var(--px)) 0 0 var(--ink),
+    var(--px) 0 0 var(--ink);
+}
+
+.window.hero {
+  --side: var(--hero);
+}
+
+.window.enemy {
+  --side: var(--enemy);
+}
+
+.fighter-title {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.fighter-title span {
+  flex: none;
+}
+
+.window h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.bar {
+  margin-top: 6px;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+}
+
+.bar div {
+  height: 100%;
+  transform-origin: left;
+}
+
+.health {
+  height: 18px;
+}
+
+.health div {
+  background: linear-gradient(rgb(255 255 255 / 0.35) 0 30%, transparent 30% 70%, rgb(0 0 0 / 0.25) 70%)
+    var(--side);
+  transition: transform 0.15s steps(4);
+}
+
+.attack {
+  height: 8px;
+}
+
+.attack div {
+  background: #a8c0e0;
+}
+
+.charge {
+  height: 12px;
+}
+
+.charge div {
+  background: #f08020;
+}
+
+.muted {
+  margin: 8px 0 0;
+  font-size: 10px;
+  color: #b8c4e0;
+}
+
+.window p {
+  margin: 8px 0 0;
+}
+
+.report p {
+  font-size: 10px;
+}
+
+/* Where the action happens. Each place supplies its own wall and floor. */
+.arena {
+  --px: 4px;
+  --brick: calc(12 * var(--px));
+  --course: calc(6 * var(--px));
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-height: 0;
+  padding: 8px 12px 20px;
+  margin: 0 3px;
+  box-shadow: 0 0 0 3px var(--ink);
+  background:
+    linear-gradient(var(--ground-edge), var(--ground-edge)) 0 calc(100% - 56px) / 100% var(--px) no-repeat,
+    linear-gradient(var(--ground), var(--ground)) 0 100% / 100% 56px no-repeat,
+    repeating-linear-gradient(transparent 0 calc(var(--course) - var(--px)), var(--mortar) 0 var(--course)),
+    linear-gradient(to right, transparent calc(100% - var(--px)), var(--mortar) 0) 0 0 / var(--brick)
+      100%,
+    var(--wall);
+}
+
+.dungeon {
+  --wall: #3c4058;
+  --mortar: #2c3048;
+  --ground: #54505c;
+  --ground-edge: #787484;
+}
+
+.floor {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+/* The way down. Everything here follows one clock, set by --fall. */
+.plunge {
+  --px: 4px;
+  --fall: 3.2s;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  overflow: hidden;
+  background: #08060c;
+  animation: plunge var(--fall) linear both;
+}
+
+@keyframes plunge {
+  0% {
+    opacity: 0;
+  }
+  22%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.cellar {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  /* Cold stone, darker toward the edges. */
+  background:
+    radial-gradient(circle, transparent 20%, #08060c 75%),
+    linear-gradient(#302830 0 38%, #181020 38% 38.6%, #54483c 38.6%);
+  /* The middle of the darkness, just below the middle of the hole. */
+  transform-origin: 50% calc(50% + 3 * var(--px));
+  animation: plunge-zoom var(--fall) both;
+}
+
+@keyframes plunge-zoom {
+  0%,
+  35% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.9, 0.5);
+  }
+  78% {
+    filter: brightness(1);
+  }
+  100% {
+    transform: scale(14);
+    filter: brightness(0);
+  }
+}
+
+.pit {
+  position: relative;
+}
+
+.lurker {
+  position: absolute;
+  left: calc(26 * var(--px));
+  top: calc(19 * var(--px));
+  animation: lurk var(--fall) step-end both;
+}
+
+@keyframes lurk {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  56% {
+    opacity: 0;
+  }
+  58% {
+    opacity: 1;
+  }
+}
+
+/* Come out of the dark at the bottom. */
+.dungeon {
+  animation: arrive 0.5s steps(5) both;
+}
+
+@keyframes arrive {
+  from {
+    filter: brightness(0);
+  }
+}
+
+/* No zooming for people who get motion sick. */
+@media (prefers-reduced-motion: reduce) {
+  .plunge {
+    --fall: 1.2s;
+  }
+
+  .cellar {
+    animation: none;
+  }
+}
+
+/* Whoever is beaten topples over backwards. */
+.won > .sprite:last-child {
+  transform: translateY(8px) rotate(90deg);
+}
+
+.party .fallen {
+  transform: translateY(8px) rotate(-90deg);
+}
+
+/* Byrdan stands in front, to the right, slightly overlapping the next hero. */
+.party {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+}
+
+.party > * + * {
+  margin-left: calc(-4 * var(--px));
+}
+
+/* Three or more need to stand closer together. */
+.party.crowded > * + * {
+  margin-left: calc(-11 * var(--px));
+}
+
+.party-cards {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 12px;
+}
+
+/* Two or more share the row, so make the most of the width. */
+.party-cards .window:not(:only-child) {
+  padding-inline: 10px;
+}
+
+.party-cards.crowded {
+  gap: 9px;
+}
+
+.party-cards.crowded .window {
+  padding-inline: 8px;
+}
+
+.party-cards.crowded :is(h2, span) {
+  font-size: 10px;
+}
+
+.party-cards.crowded span {
+  /* As wide as a space, so "250 / 250" fits as "250/250". */
+  word-spacing: -10px;
+}
+
+.party-cards.crowded .muted {
+  min-height: 14px;
+}
+
+/* Narrow phones: smaller fighters, so a crowd and a boss both fit. */
+@media (max-width: 389px) {
+  .dungeon {
+    --px: 3px;
+  }
+}
+
+/* The dining room: paneled walls and a wooden floor. */
+.dining {
+  --px: 3px;
+  --wall: #6c4448;
+  --mortar: #5c383c;
+  --ground: #8c6040;
+  --ground-edge: #a87850;
+  --course: 200vh;
+  container-type: size;
+  min-height: 126px;
+  padding: 0 0 12px;
+  justify-content: center;
+}
+
+.scene {
+  position: relative;
+  width: calc(85 * var(--px));
+  height: calc(34 * var(--px));
+}
+
+.scene > * {
+  position: absolute;
+}
+
+/* Only where there is wall to spare. */
+.view {
+  display: none;
+  position: absolute;
+  top: 12px;
+}
+
+@container (min-height: 200px) {
+  .view {
+    display: block;
+  }
+}
+
+@media (min-width: 390px) {
+  .dining {
+    --px: 4px;
+    min-height: 160px;
+  }
+
+  @container (min-height: 200px) {
+    .view {
+      --px: 3px;
+    }
+  }
+}
+
+/* The table opens its eyes, blinks and pretends nothing happened. */
+.mimic {
+  animation: mimic infinite step-end;
+}
+
+@keyframes mimic {
+  0% {
+    opacity: 0;
+  }
+  85% {
+    opacity: 1;
+    transform: scaleY(0.2);
+  }
+  85.5% {
+    opacity: 1;
+    transform: none;
+  }
+  90% {
+    opacity: 1;
+    transform: scaleY(0.2);
+  }
+  90.5% {
+    opacity: 1;
+    transform: none;
+  }
+  91.5% {
+    opacity: 1;
+    transform: scaleY(0.2);
+  }
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  95% {
+    opacity: 1;
+    transform: scaleY(0.2);
+  }
+  95.5%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.arena > .sprite {
+  flex: none;
+}
+
+.result {
+  --px: 3px;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+/* Above the fighters: a boss leaves no room between them. */
+.dungeon .result {
+  position: absolute;
+  top: 52px;
+  left: 0;
+  right: 0;
+}
+
+.pixel-button.end-descent {
+  --px: 2px;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  min-height: 36px;
+  padding: 0 8px;
+  font-size: 10px;
+}
+
+.result p {
+  margin: 0;
+  font-size: 16px;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.result .recruit {
+  font-size: 12px;
+}
+
+.shop,
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.actions {
+  padding: 0 var(--px) var(--px);
+}
+
+.shop {
+  margin-top: 12px;
+}
+
+.auto-descend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  margin: -8px var(--px);
+  cursor: pointer;
+}
+
+/* A pixel checkbox: gold when ticked. */
+.auto-descend input {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  background: var(--ink);
+  border: 3px solid #c8d0e8;
+  cursor: pointer;
+}
+
+.auto-descend input:checked {
+  background: var(--gold);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.auto-descend input:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.shop .pixel-button {
+  flex-direction: row;
+  gap: 12px;
+  padding: 8px;
+  font-size: 12px;
+  text-align: left;
+}
+
+.shop .pixel-button > .sprite {
+  --px: 2px;
+}
+
+.shop .gold {
+  display: flex;
+  margin-top: 6px;
+}
+
+.shop .gold .sprite {
+  --px: 1.5px;
+}
+
+/* 16-bit button: hard color bands, a bevel, and an outline with notched corners. */
+.pixel-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 8px;
+  border-radius: 0;
+  color: #f8f8f8;
+  font: 14px/1.3 "Press Start 2P", monospace;
+  text-shadow: 2px 2px 0 var(--ink);
+  background: linear-gradient(var(--light) 0 30%, var(--mid) 30% 70%, var(--dark) 70%);
+  box-shadow:
+    inset var(--px) var(--px) 0 var(--shine),
+    inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 var(--shade),
+    0 calc(-1 * var(--px)) 0 var(--ink),
+    0 var(--px) 0 var(--ink),
+    calc(-1 * var(--px)) 0 0 var(--ink),
+    var(--px) 0 0 var(--ink);
+}
+
+.pixel-button.red {
+  --shine: #f8a090;
+  --light: #d05048;
+  --mid: #b83840;
+  --dark: #982838;
+  --shade: #601830;
+}
+
+.pixel-button.green {
+  --shine: #a0e890;
+  --light: #48a858;
+  --mid: #308850;
+  --dark: #207048;
+  --shade: #104038;
+}
+
+.pixel-button.blue {
+  --shine: #a8c0f8;
+  --light: #5070c8;
+  --mid: #3858b0;
+  --dark: #284898;
+  --shade: #182860;
+}
+
+.pixel-button.purple {
+  --shine: #d0a8f8;
+  --light: #8858c0;
+  --mid: #6838a0;
+  --dark: #502888;
+  --shade: #301858;
+}
+
+/* Scrolls on short phones. */
+.scroll {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  /* Room for outlines, which would otherwise be clipped. */
+  padding: var(--px) 0;
+  overflow-y: auto;
+}
+
+.scroll > .window {
+  flex: none;
+}
+
+.actions.tabs {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+}
+
+.tabs .pixel-button {
+  font-size: 12px;
+}
+
+/* The chosen tab looks pressed in. */
+.tabs .pixel-button[aria-pressed="true"] {
+  background: var(--dark);
+  color: var(--gold);
+  --shine: var(--shade);
+}
+
+.scroll h3 {
+  margin: 4px var(--px) 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.pixel-button.skill {
+  margin: 0 var(--px);
+  flex: none;
+  align-items: stretch;
+  padding: 12px;
+  font-size: 12px;
+  text-align: left;
+}
+
+.skill-title {
+  display: flex;
+  justify-content: space-between;
+}
+
+.skill-effect {
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Still readable once maxed out or out of points. */
+.pixel-button.skill:disabled {
+  filter: saturate(0.6) brightness(0.8);
+}
+
+.pixel-button:active:enabled {
+  transform: translateY(var(--px));
+  background: var(--dark);
+  --shine: var(--shade);
+}
+
+.pixel-button:disabled {
+  filter: saturate(0.35) brightness(0.65);
+  cursor: default;
+}
+
+.sprite {
+  display: block;
+}
+
+/* Short phones: keep everything on screen without scrolling. */
+@media (max-height: 640px) {
+  .app {
+    gap: 8px;
+  }
+
+  .window {
+    padding: 8px 14px;
+  }
+
+  .arena {
+    --px: 3px;
+    padding: 8px 8px 12px;
+  }
+
+  .result p {
+    font-size: 12px;
+  }
+
+  .pixel-button {
+    padding: 8px;
+  }
+}
