@@ -242,6 +242,26 @@ button:focus-visible {
   background: #f08020;
 }
 
+.mind {
+  height: 12px;
+}
+
+.mind div {
+  background: #c080f8;
+}
+
+.bar.health {
+  position: relative;
+}
+
+/* Lies over the lower part of the health bar. */
+.bar .shield {
+  position: absolute;
+  inset: auto 0 0;
+  height: 40%;
+  background: #a8c0e0;
+}
+
 .muted {
   margin: 8px 0 0;
   font-size: 10px;
@@ -405,6 +425,12 @@ button:focus-visible {
   transform: translateY(8px) rotate(-90deg);
 }
 
+/* Under the Mindflayer's control: facing the others, eyes aglow. */
+.party .turned {
+  transform: scaleX(-1);
+  filter: drop-shadow(0 0 6px #c080f8) drop-shadow(0 0 2px #c080f8);
+}
+
 /* Byrdan stands in front, to the right, slightly overlapping the next hero. */
 .party {
   flex: none;
@@ -419,6 +445,10 @@ button:focus-visible {
 /* Three or more need to stand closer together. */
 .party.crowded > * + * {
   margin-left: calc(-11 * var(--px));
+}
+
+.party.packed > * + * {
+  margin-left: calc(-14 * var(--px));
 }
 
 .party-cards {
@@ -452,6 +482,23 @@ button:focus-visible {
 
 .party-cards.crowded .muted {
   min-height: 14px;
+}
+
+.party-cards.packed {
+  gap: 7px;
+}
+
+.party-cards.packed .window {
+  padding-inline: 5px;
+}
+
+.party-cards.packed :is(h2, span, .muted) {
+  font-size: 8px;
+}
+
+.party-cards.packed .fighter-title {
+  display: grid;
+  gap: 6px;
 }
 
 /* Narrow phones: smaller fighters, so a crowd and a boss both fit. */
@@ -740,6 +787,15 @@ button:focus-visible {
 
 .tabs .pixel-button {
   font-size: 12px;
+}
+
+.tabs.packed {
+  gap: 8px;
+}
+
+.tabs.packed .pixel-button {
+  padding-inline: 2px;
+  font-size: 8px;
 }
 
 /* The chosen tab looks pressed in. */
