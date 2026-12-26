@@ -76,6 +76,19 @@ button:focus-visible {
   color: var(--gold);
 }
 
+.purse {
+  display: grid;
+  gap: 8px;
+}
+
+.relics {
+  --px: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #d8b0ff;
+}
+
 /* Plain on purpose: a testing tool, not part of the game. */
 .debug {
   margin: 0;
@@ -197,6 +210,10 @@ button:focus-visible {
 
 .fighter-title span {
   flex: none;
+}
+
+.fighter-title p {
+  flex-basis: 100%;
 }
 
 .window h2 {
@@ -655,6 +672,8 @@ button:focus-visible {
 }
 
 .shop {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   margin-top: 12px;
 }
 
@@ -690,7 +709,7 @@ button:focus-visible {
 
 .shop .pixel-button {
   flex-direction: row;
-  gap: 12px;
+  gap: 8px;
   padding: 8px;
   font-size: 12px;
   text-align: left;
@@ -706,6 +725,21 @@ button:focus-visible {
 }
 
 .shop .gold .sprite {
+  --px: 1.5px;
+}
+
+/* Third stat: a full row under the other two. */
+.shop .special {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+}
+
+.special .skill-effect {
+  display: block;
+  margin-top: 8px;
+}
+
+.special .relics .sprite {
   --px: 1.5px;
 }
 
