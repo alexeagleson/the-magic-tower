@@ -5,7 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0d1420" />
     <title>The Magic Tower</title>
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="icon-192.png" />
+    <!-- Installing to the home screen. iOS reads its own tags. -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Magic Tower" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    
+    
+    
     
     
     <link rel="stylesheet" href="./style-f3e345322cfbd643.css" integrity="sha384-q/ROaa47ZzQBQ4at74mN5vcQtVTK+weNpCtJ06WLN2+0p6pAdYZvB2VFFeqjvhzx"/>
@@ -28,6 +37,25 @@ try {
 dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
+    <script>
+      (async () => {
+        // An installed game should keep its save even when storage runs low.
+        if (matchMedia("(display-mode: standalone)").matches) navigator.storage?.persist?.();
+
+        const workers = navigator.serviceWorker;
+        if (!workers) return;
+        // Switch to a new version as soon as it is ready. The game saves itself first.
+        if (workers.controller) {
+          workers.addEventListener("controllerchange", () => location.reload(), { once: true });
+        }
+        // Development builds have no service worker.
+        const worker = await workers.register("sw.js").catch(() => null);
+        // An installed game can stay open for days, so also look when it is reopened.
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden) worker?.update().catch(() => {});
+        });
+      })();
+    </script>
   <link rel="modulepreload" href="./web-8a469b06df70fbb0.js" crossorigin="anonymous" integrity="sha384-oPe0kYVnQUIvih6E0lSe4mETRzSBywpbPfoxaT2hZoKuexugHPo4y8fRqnky9erW"><link rel="preload" href="./web-3150dbd58c22454d_bg.wasm" crossorigin="anonymous" integrity="sha384-A/i93psehculQL7u3148O2r6cUvRt+J4EjGLkcvFnLMW1peZAEzbqCvAH6qZPYE7" as="fetch" type="application/wasm"></head>
   <body></body>
 </html>
