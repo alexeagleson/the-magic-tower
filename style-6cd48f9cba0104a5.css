@@ -551,6 +551,42 @@ button:focus-visible {
   box-shadow: inset 0 0 0 1px #5868a8;
 }
 
+/* The volcano. */
+.dungeon.lair {
+  --wall: #4c2430;
+  --mortar: #351824;
+  --ground: #6c3028;
+  --ground-edge: #f08020;
+}
+
+.lair .party.full > * + * {
+  margin-left: calc(-15 * var(--px));
+}
+
+.lair > .sprite:last-child {
+  transition: transform 0.5s steps(5);
+}
+
+.airborne > .sprite:last-child {
+  transform: translateY(calc(-14 * var(--px)));
+  animation: hover 1s steps(2) infinite alternate;
+}
+
+@keyframes hover {
+  to {
+    transform: translateY(calc(-18 * var(--px)));
+  }
+}
+
+.enraged:not(.won) > .sprite:last-child {
+  filter: brightness(1.2) saturate(1.4);
+}
+
+.ending .window {
+  display: grid;
+  gap: 12px;
+}
+
 /* Narrow phones: smaller fighters, so a crowd and a boss both fit. */
 @media (max-width: 389px) {
   .dungeon {
