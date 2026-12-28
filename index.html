@@ -17,17 +17,17 @@
     
     
     
-    <link rel="stylesheet" href="./style-48aa0cce5b90fba8.css" integrity="sha384-y8fDdzoNqF95e8hBQnhqCdq0OVzPddX8HaZHEY8lJWBI2fmaz1F54O7ZM5OCTh+9"/>
+    <link rel="stylesheet" href="./style-7a585b45f1e0c265.css" integrity="sha384-PUUDSf1917Ui53qzSN1DceCp8q+qvbHoH4YxOBrJoylLZD8AcBc54+5Gtqts2YJd"/>
     
 <script type="module">
-import init, * as bindings from './web-67795c0d3adccc63.js';
+import init, * as bindings from './web-c5481124aa354e93.js';
 
 window.wasmBindings = bindings;
 
 let wasm;
 try {
 
-    wasm = await init({ module_or_path: './web-5968954610201ffc_bg.wasm' });
+    wasm = await init({ module_or_path: './web-8c73886c417843f7_bg.wasm' });
 } catch (error) {
     dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
     throw error;
@@ -56,6 +56,6 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
         });
       })();
     </script>
-  <link rel="modulepreload" href="./web-67795c0d3adccc63.js" crossorigin="anonymous" integrity="sha384-UUgyRAVOMBk/bnUo/5pGQt7Ft4Cr0F50zXsDEmgn/44+9iacf0415VFIfGu8lNWm"><link rel="preload" href="./web-5968954610201ffc_bg.wasm" crossorigin="anonymous" integrity="sha384-kI3+9IaHmOJOvAHc3qiXEzIkcEbomU2GWzAlf8G4NQo+VKTDn8zVB2/pRCXeYWx4" as="fetch" type="application/wasm"></head>
+  <link rel="modulepreload" href="./web-c5481124aa354e93.js" crossorigin="anonymous" integrity="sha384-v9wMs5Xxp+xAogbm1UlGEN50Lw7xuh2WqNRHEytcF7EEsNR0M7OMGDkxppWt3DX/"><link rel="preload" href="./web-8c73886c417843f7_bg.wasm" crossorigin="anonymous" integrity="sha384-OdThdaol5zWI4XYqy9bTlliHapYcIxBSN8o2d4Jpww6IDVkU4GRIhR0K07gJgXlf" as="fetch" type="application/wasm"></head>
   <body></body>
 </html>

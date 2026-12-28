@@ -279,6 +279,14 @@ button:focus-visible {
   background: #a8c0e0;
 }
 
+.ray {
+  height: 12px;
+}
+
+.ray div {
+  background: #a8d860;
+}
+
 .muted {
   margin: 8px 0 0;
   font-size: 10px;
@@ -442,6 +450,11 @@ button:focus-visible {
   transform: translateY(8px) rotate(-90deg);
 }
 
+/* Petrified. */
+.party .stone {
+  filter: grayscale(1) brightness(0.8) contrast(0.8);
+}
+
 /* Under the Mindflayer's control: facing the others, eyes aglow. */
 .party .turned {
   transform: scaleX(-1);
@@ -465,7 +478,7 @@ button:focus-visible {
 }
 
 .party.packed > * + * {
-  margin-left: calc(-14 * var(--px));
+  margin-left: calc(-16 * var(--px));
 }
 
 .party-cards {
@@ -518,10 +531,38 @@ button:focus-visible {
   gap: 6px;
 }
 
+/* All five: everything smaller, and cards without frames. */
+.dungeon.full {
+  --px: 3px;
+}
+
+.party.full > * + * {
+  margin-left: calc(-11 * var(--px));
+}
+
+.party-cards.full {
+  gap: 4px;
+  padding: 0 2px;
+}
+
+.party-cards.full .window {
+  margin: 0;
+  padding: 6px 2px;
+  box-shadow: inset 0 0 0 1px #5868a8;
+}
+
 /* Narrow phones: smaller fighters, so a crowd and a boss both fit. */
 @media (max-width: 389px) {
   .dungeon {
     --px: 3px;
+  }
+
+  .dungeon.full {
+    --px: 2.5px;
+  }
+
+  .party.full > * + * {
+    margin-left: calc(-13 * var(--px));
   }
 }
 
@@ -830,6 +871,10 @@ button:focus-visible {
 .tabs.packed .pixel-button {
   padding-inline: 2px;
   font-size: 8px;
+}
+
+.tabs.full {
+  gap: 4px;
 }
 
 /* The chosen tab looks pressed in. */
