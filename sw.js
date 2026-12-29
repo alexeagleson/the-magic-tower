@@ -1,8 +1,8 @@
 // Service worker: keeps a copy of the whole game, so it opens without a connection.
 // `pwa/build.sh` fills in the three values below for every release build.
-const VERSION = "7c91aedc65a6bc64";
-const INDEX_SHA256 = "a809018406edddf99935c65b9ab39a4ae387df4f31cf92abaf8a467d04028258";
-const FILES = ["PressStart2P-OFL.txt", "PressStart2P.ttf", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest", "style-6cd48f9cba0104a5.css", "web-0aad97d911be0453_bg.wasm", "web-b6cf9f575ca7893d.js"];
+const VERSION = "f18d77427e0c6a22";
+const INDEX_SHA256 = "4bed982c0b738cd8f84baa95d58503c778ece845235fcdfcef010c00b4955420";
+const FILES = ["PressStart2P-OFL.txt", "PressStart2P.ttf", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest", "style-6cd48f9cba0104a5.css", "web-402e96ef26c9f8aa.js", "web-c943bed1ab59669f_bg.wasm"];
 
 const PREFIX = "magic-tower-";
 const CACHE = PREFIX + VERSION;
